@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SNBT Viral Pintar Core</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#frame {
+  width: 360px;
+  height: 640px;
+  margin: auto;
+  position: relative;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  color: white;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.center {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#hook {
+  top: 40%;
+  font-size: 22px;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: hookIn 1.2s forwards;
+}
+
+@keyframes hookIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#question {
+  top: 25%;
+  font-size: 18px;
+  opacity: 0;
+}
+
+#timer {
+  bottom: 90px;
+  font-size: 22px;
+  opacity: 0;
+}
+
+#cta {
+  bottom: 30px;
+  font-size: 16px;
+  color: #6fa8ff;
+  opacity: 0;
+}
+
+.fadeIn {
+  animation: fade 1s forwards;
+}
+
+@keyframes fade {
+  to { opacity: 1; }
+}
+
+#brand {
+  top: 15px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<div id="frame">
+  <div id="brand" class="center">CBTLearning · SNBT Mode</div>
+  <div id="hook" class="center">95% salah bukan karena bodoh…<br>tapi karena salah cara mikir.</div>
+  <div id="question" class="center"></div>
+  <div id="timer" class="center"></div>
+  <div id="cta" class="center">🔓 Penjelasan 7-step lengkap → link di bio</div>
+</div>
+
+<script>
+const questions = [
+  "Dalam suatu kelas, 60% siswa lulus Matematika, 50% lulus Fisika, dan 30% lulus keduanya. Berapa persen yang tidak lulus keduanya?",
+  "Jika rata-rata 5 bilangan adalah 12, dan empat di antaranya adalah 8, 10, 14, dan 16, berapa bilangan kelimanya?",
+  "Sebuah mobil menempuh 120 km dengan kecepatan 40 km/jam dan kembali dengan kecepatan 60 km/jam. Berapa kecepatan rata-ratanya?"
+];
+
+const q = questions[Math.floor(Math.random()*questions.length)];
+document.getElementById("question").innerHTML = q;
+
+setTimeout(() => {
+  document
